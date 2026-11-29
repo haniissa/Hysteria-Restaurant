@@ -13,6 +13,7 @@ import {
   type ConfirmedOrder,
 } from './lib/orderLogic.ts';
 import { fetchBootstrapData } from './lib/clientApi.ts';
+import { syncDocumentSeo } from './lib/seo.ts';
 import { HeaderNav } from './components/HeaderNav.tsx';
 import { HeroSection } from './components/HeroSection.tsx';
 import { OrderingHub } from './components/OrderingHub.tsx';
@@ -72,6 +73,14 @@ export default function App() {
   useEffect(() => {
     void loadBootstrapData();
   }, [loadBootstrapData]);
+
+  useEffect(() => {
+    syncDocumentSeo({
+      catalog,
+      reviews,
+      averageRating,
+    });
+  }, [catalog, reviews, averageRating]);
 
   const visibleMenuItems = useMemo(
     () => filterMenuItems(catalog, activeCategory, searchQuery, false),

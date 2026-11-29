@@ -52,8 +52,26 @@ jobs:
           VITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
         run: npm run build
 
-      - name: Disable Jekyll processing
-        run: touch dist/.nojekyll
+      - name: Configure SEO sitemap & robots for GitHub Pages
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}${{ steps.pages.outputs.base_path }}/
+        run: |
+          touch dist/.nojekyll
+          cat <<EOF > dist/robots.txt
+          User-agent: *
+          Allow: /
+          Sitemap: ${SITE_URL}sitemap.xml
+          EOF
+          cat <<EOF > dist/sitemap.xml
+          <?xml version="1.0" encoding="UTF-8"?>
+          <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+            <url>
+              <loc>${SITE_URL}</loc>
+              <changefreq>weekly</changefreq>
+              <priority>1.0</priority>
+            </url>
+          </urlset>
+          EOF
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

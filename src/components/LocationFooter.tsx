@@ -1,4 +1,5 @@
 import { STORE_INFO } from '../shared/menuData.ts';
+import { LOCAL_FAQS } from '../lib/seo.ts';
 import { FoodImage } from './FoodImage.tsx';
 
 interface LocationFooterProps {
@@ -230,7 +231,7 @@ export function LocationFooter({
                   </div>
                 </div>
                 <a
-                  href={STORE_INFO.googleMapsUrl}
+                  href={STORE_INFO.googleDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn h-11 px-4 rounded-xl bg-street-red hover:bg-red-700 border-none text-white font-montserrat font-black text-xs uppercase tracking-wider shadow-[0_0_15px_rgba(217,4,41,0.4)] shrink-0"
@@ -291,7 +292,7 @@ export function LocationFooter({
 
               <div className="flex items-center gap-2 pt-1">
                 <a
-                  href={STORE_INFO.googleMapsUrl}
+                  href={STORE_INFO.googleDirectionsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-sm flex-1 h-10 bg-street-red hover:bg-red-700 border-none text-white font-montserrat font-extrabold text-xs rounded-lg"
@@ -335,6 +336,46 @@ export function LocationFooter({
                 Order Hotline: <strong className="text-white">{STORE_INFO.phoneDisplay}</strong>{' '}
                 (WhatsApp / Direct)
               </span>
+            </div>
+          </div>
+
+          {/* Local Q&A Accordion — Visible counterpart to FAQPage & Google Business Profile Q&A */}
+          <div className="mt-8 lg:mt-10 pt-6 lg:pt-8 border-t border-white/10">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4">
+              <div>
+                <span className="text-street-yellow font-montserrat font-black uppercase tracking-widest text-[11px]">
+                  Google Business Profile Q&amp;A
+                </span>
+                <h3 className="font-montserrat font-black text-lg sm:text-xl text-white uppercase tracking-tight mt-0.5">
+                  Tabarbour Visitor Questions
+                </h3>
+              </div>
+              <a
+                href={STORE_INFO.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-montserrat font-bold text-street-yellow hover:underline inline-flex items-center gap-1"
+              >
+                <span>Open Verified Google Profile</span>
+                <span className="material-symbols-outlined text-[14px]">arrow_outward</span>
+              </a>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {LOCAL_FAQS.map((faq) => (
+                <details
+                  key={faq.id}
+                  data-testid={faq.id}
+                  className="collapse collapse-arrow bg-surface-container border border-white/10 rounded-xl"
+                >
+                  <summary className="collapse-title font-montserrat font-bold text-xs sm:text-sm text-white min-h-0 py-3.5 pr-10">
+                    {faq.question}
+                  </summary>
+                  <div className="collapse-content text-xs font-inter text-on-surface-variant leading-relaxed pt-0">
+                    <p>{faq.answer}</p>
+                  </div>
+                </details>
+              ))}
             </div>
           </div>
         </div>
@@ -453,17 +494,32 @@ export function LocationFooter({
               </ul>
             </div>
 
-            <div className="flex flex-col gap-2.5">
-              <span className="font-montserrat font-black text-xs uppercase tracking-widest text-white">
-                Tabarbour Branch
+            <address
+              className="not-italic flex flex-col gap-2.5"
+              itemScope
+              itemType="https://schema.org/Restaurant"
+            >
+              <span
+                className="font-montserrat font-black text-xs uppercase tracking-widest text-white"
+                itemProp="name"
+              >
+                Hysteria Restaurant Tabarbour
               </span>
-              <p className="text-xs text-white">
-                Tabarbour Enclave (Tariq district), Amman, Hashemite Kingdom of Jordan
+              <p
+                className="text-xs text-white"
+                itemProp="address"
+                itemScope
+                itemType="https://schema.org/PostalAddress"
+              >
+                <span itemProp="streetAddress">{STORE_INFO.addressStreet}</span>,{' '}
+                <span itemProp="addressLocality">{STORE_INFO.addressLocality}</span>,{' '}
+                <span itemProp="addressCountry">Jordan</span>
               </p>
               <div className="flex items-center gap-1.5 text-xs text-on-surface-variant">
                 <span className="material-symbols-outlined text-[16px] text-street-red">phone</span>
                 <a
                   href={STORE_INFO.phoneHref}
+                  itemProp="telephone"
                   className="text-white hover:text-street-yellow font-bold tabular-nums"
                 >
                   {STORE_INFO.phoneDisplay} / {STORE_INFO.phoneIntl}
@@ -475,7 +531,7 @@ export function LocationFooter({
                 </span>
                 <span>Free Street &amp; Accessible Parking</span>
               </div>
-            </div>
+            </address>
 
             <div className="flex flex-col gap-2.5">
               <span className="font-montserrat font-black text-xs uppercase tracking-widest text-white">

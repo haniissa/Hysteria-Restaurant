@@ -34,6 +34,18 @@ export function createApiApp() {
     return c.json({ ok: true, framework: 'hono', service: 'hysteria-tabarbour' });
   });
 
+  api.get('/robots.txt', (c) => {
+    const baseUrl = (process.env.APP_URL || new URL(c.req.url).origin).replace(/\/+$/, '');
+    const body = `User-agent: *\nAllow: /\nSitemap: ${baseUrl}/sitemap.xml\n`;
+    return c.text(body, 200, { 'Content-Type': 'text/plain; charset=utf-8' });
+  });
+
+  api.get('/sitemap.xml', (c) => {
+    const baseUrl = (process.env.APP_URL || new URL(c.req.url).origin).replace(/\/+$/, '');
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url>\n    <loc>${baseUrl}/</loc>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>\n</urlset>\n`;
+    return c.body(xml, 200, { 'Content-Type': 'application/xml; charset=utf-8' });
+  });
+
   api.get('/api/store-info', (c) => {
     const liveStatus = getStoreOpenStatus(new Date());
 
@@ -200,7 +212,12 @@ async function startServer() {
   const apiListener = getRequestListener(app.fetch);
   const server = http.createServer((req, res) => {
     const url = req.url ?? '/';
-    if (url === '/api' || url.startsWith('/api/')) {
+    if (
+      url === '/api' ||
+      url.startsWith('/api/') ||
+      url === '/robots.txt' ||
+      url === '/sitemap.xml'
+    ) {
       void apiListener(req, res);
       return;
     }

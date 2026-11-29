@@ -89,7 +89,7 @@ export function ReviewsSection({
               rel="noopener noreferrer"
               className="btn btn-sm btn-ghost h-10 px-3 text-street-yellow hover:text-white font-montserrat font-bold text-xs"
             >
-              <span>View on Google Maps</span>
+              <span>Review on Google Profile</span>
               <span className="material-symbols-outlined text-[16px]">arrow_outward</span>
             </a>
           </div>
